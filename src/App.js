@@ -1,23 +1,30 @@
-import logo from './logo.svg';
-import './App.css';
+import "./App.css";
+import { Button } from "./Button";
+import { useDispatch, useSelector } from "react-redux";
+import * as types from "./constants";
 
 function App() {
+  const dispatch = useDispatch();
+  const state = useSelector((s) => s.countReducer);
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div style={{ display: "flex", gap: "20px" }}>
+      <div className="my-div">My count is : {state.count}</div>
+      <Button
+        text="Increment"
+        handleClick={() => dispatch({ type: types.INCREMENT })}
+      />
+      <Button
+        text="Decrement"
+        handleClick={() => dispatch({ type: types.DECREMENT })}
+      />
+      <Button
+        text="Reset"
+        handleClick={() => dispatch({ type: types.RESET })}
+      />
+      <Button
+        text="Increment Async"
+        handleClick={() => dispatch({ type: types.INCREMENT_ASYNC })}
+      />
     </div>
   );
 }
